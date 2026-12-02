@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timed Typing Test</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="masthead page-width">
+        <div>
+            <h1>Timed Typing Test</h1>
+            <p class="intro">Type the passage exactly as shown. The clock starts with your first character.</p>
+        </div>
+        <div class="keyboard-art" aria-hidden="true">
+            <span></span><span></span><span></span><i></i>
+        </div>
+    </header>
+
+    <main class="main page-width">
+        <section class="test-area card" aria-labelledby="passage-heading" data-state="ready">
+            <div class="passage-block">
+                <div class="section-heading">
+                    <h2 id="passage-heading">Passage to type</h2>
+                    <span id="passage-length"></span>
+                </div>
+                <div id="origin-text"><p></p></div>
+            </div>
+
+            <div class="typing-block">
+                <label for="test-area">Your typing</label>
+                <div class="test-wrapper">
+                    <textarea id="test-area" name="typing" rows="4"
+                        placeholder="Start typing here…" aria-describedby="typing-status"
+                        spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+                </div>
+                <div class="meta">
+                    <p id="typing-status" role="status">Ready to type</p>
+                    <button id="reset" type="button"><span aria-hidden="true">↻</span> Start Over</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats card" aria-label="Current test statistics">
+            <div id="clock">
+                <h2>Elapsed time</h2>
+                <div class="timer" role="timer" aria-label="Elapsed time in minutes, seconds, and hundredths">00:00:00</div>
+                <p class="units">min / sec / hundredths</p>
+            </div>
+            <dl class="metrics">
+                <div>
+                    <dt><abbr title="Words per minute">WPM</abbr></dt>
+                    <dd id="wpm">0</dd>
+                </div>
+                <div>
+                    <dt>Errors</dt>
+                    <dd id="errors">0</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="records card" aria-labelledby="scores-heading">
+            <h2 id="scores-heading">Top 3 fastest times</h2>
+            <ol class="scores" aria-label="Fastest completed tests, ranked by time">
+                <li><span class="rank" aria-hidden="true">01</span><span class="score-time">--:--:--</span></li>
+                <li><span class="rank" aria-hidden="true">02</span><span class="score-time">--:--:--</span></li>
+                <li><span class="rank" aria-hidden="true">03</span><span class="score-time">--:--:--</span></li>
+            </ol>
+            <p id="score-note">Finish a passage to record your first time.</p>
+        </section>
+    </main>
+    <noscript><p class="page-width">Enable JavaScript to run the typing test.</p></noscript>
+</body>
+</html>

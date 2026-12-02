@@ -1,0 +1,235 @@
+:root {
+    color-scheme: light;
+    --paper: #f6f4ec;
+    --surface: #fffef9;
+    --ink: #1b342e;
+    --muted: #52645d;
+    --rule: #d0d5c9;
+    --evergreen: #163e34;
+    --lime: #dff492;
+    --mono: "IBM Plex Mono", Consolas, "Liberation Mono", monospace;
+    font-family: "Source Sans Pro", "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, dl, dd, ol { margin: 0; }
+button, textarea { font: inherit; }
+
+.page-width {
+    width: min(67rem, calc(100% - 4rem));
+    margin-inline: auto;
+}
+
+.masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: clamp(2.25rem, 6vw, 5rem);
+    padding-bottom: 1.65rem;
+    border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+    font-size: clamp(2.45rem, 5.4vw, 4.3rem);
+    letter-spacing: -0.065em;
+    line-height: 1.02;
+}
+
+.intro {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 1.06rem;
+    line-height: 1.5;
+}
+
+/* A little bank of keycaps echoes the keyboard used for the test. */
+.keyboard-art {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(3, 1.05rem);
+    gap: 0.28rem;
+    padding: 0.43rem;
+    border: 2px solid var(--evergreen);
+    border-radius: 0.45rem;
+    background: var(--lime);
+    box-shadow: 0 3px var(--evergreen);
+    transform: rotate(-6deg);
+}
+
+.keyboard-art > * {
+    height: 0.82rem;
+    border: 1.5px solid var(--evergreen);
+    border-radius: 0.16rem;
+    background: var(--surface);
+    box-shadow: 0 1px var(--evergreen);
+}
+.keyboard-art i { grid-column: 1 / -1; height: 0.58rem; }
+
+.main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15.5rem, 18.5rem);
+    grid-template-areas: "test stats" "test records";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 1rem;
+    margin-block: 1.5rem 3rem;
+}
+
+.card {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 0.9rem;
+    background: var(--surface);
+}
+
+.test-area {
+    grid-area: test;
+    --edge: #929a95;
+    --feedback: var(--muted);
+}
+
+/* The border and the written status always describe the same typing state. */
+.test-area[data-state="correct"]  { --edge: #2464ad; --feedback: #205793; }
+.test-area[data-state="mistake"]  { --edge: #bf4e36; --feedback: #9d3824; }
+.test-area[data-state="complete"] { --edge: #287a4b; --feedback: #246540; }
+
+.passage-block, .typing-block { padding: clamp(1.2rem, 3vw, 2.1rem); }
+.passage-block { border-bottom: 1px solid var(--rule); }
+.section-heading, .meta, .scores li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+h2, .typing-block label {
+    font-size: 1.13rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+}
+
+#passage-length, .units, .metrics dt, .rank {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+}
+#passage-length { color: var(--muted); }
+
+#origin-text p {
+    margin-top: 1.25rem;
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.typing-block label { display: block; margin-bottom: 0.85rem; }
+.test-wrapper {
+    display: flex;
+    border: 2px solid var(--edge);
+    border-radius: 0.55rem;
+    background: white;
+}
+
+.test-wrapper:focus-within { box-shadow: 0 0 0 3px #163e341b; }
+.test-wrapper textarea {
+    width: 100%;
+    min-height: 8rem;
+    padding: 0.95rem 1rem;
+    resize: vertical;
+    border: 0;
+    border-radius: inherit;
+    outline: none;
+    color: var(--ink);
+    background: transparent;
+    caret-color: var(--evergreen);
+    font-family: var(--mono);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+.test-wrapper textarea::placeholder { color: #64746b; }
+.meta { flex-wrap: wrap; margin-top: 1.1rem; }
+#typing-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--feedback);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+#typing-status::before {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--edge);
+    content: "";
+}
+
+#reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid var(--evergreen);
+    border-radius: 0.45rem;
+    color: var(--ink);
+    background: var(--lime);
+    font-weight: 700;
+    cursor: pointer;
+}
+#reset span { font-size: 1.25rem; line-height: 1; }
+#reset:hover { background: #d1ea79; }
+#reset:focus-visible { outline: 3px solid #2464ad; outline-offset: 3px; }
+
+.stats, .records { padding: 1.4rem 1.5rem; }
+.stats {
+    grid-area: stats;
+    border-color: var(--evergreen);
+    color: var(--surface);
+    background: var(--evergreen);
+}
+.timer {
+    margin: 0.55rem 0 0.2rem;
+    color: var(--lime);
+    font: 600 clamp(2rem, 3vw, 2.55rem)/1.2 var(--mono);
+    letter-spacing: -0.06em;
+}
+.units, .metrics dt { color: #c8d9ce; }
+.metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1.25rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid #527163;
+}
+.metrics > div + div { padding-left: 1.3rem; border-left: 1px solid #527163; }
+.metrics abbr { text-decoration: none; }
+.metrics dd { margin-top: 0.25rem; font: 600 1.65rem/1.1 var(--mono); }
+
+.records { grid-area: records; }
+.scores { margin-top: 1rem; padding: 0; list-style: none; }
+.scores li { padding: 0.65rem 0; border-top: 1px solid var(--rule); }
+.rank { color: #657568; }
+.score-time { font: 600 1.05rem/1.2 var(--mono); }
+.score-time.empty { color: #718076; font-weight: 400; }
+#score-note { margin-top: 0.65rem; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+@media (max-width: 48rem) {
+    .page-width { width: min(42rem, calc(100% - 2rem)); }
+    .main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "test test" "stats records";
+    }
+}
+
+@media (max-width: 36rem) {
+    .masthead { padding-bottom: 1.2rem; }
+    .keyboard-art { display: none; }
+    .main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "test" "stats" "records"; }
+    .meta { gap: 1rem; }
+}
